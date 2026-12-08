@@ -14,7 +14,7 @@ const {pathToFileURL}=require('node:url');
  let encoder;
  try{
   await page.goto(pathToFileURL(path.join(root,'index.html')).href);await page.evaluate(()=>READY);
-  encoder=spawn(process.env.FFMPEG||'ffmpeg',['-y','-hide_banner','-f','image2pipe','-vcodec','mjpeg','-framerate','30','-i','pipe:0','-i',path.join(root,'soundtrack.mp3'),'-map','0:v:0','-map','1:a:0','-t','60','-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-af','aformat=channel_layouts=stereo,loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:a','aac','-b:a','192k','-movflags','+faststart',target],{stdio:['pipe','ignore','pipe']});
+  encoder=spawn(process.env.FFMPEG||'ffmpeg',['-y','-hide_banner','-f','image2pipe','-vcodec','mjpeg','-framerate','30','-i','pipe:0','-i',path.join(root,'soundtrack.mp3'),'-map','0:v:0','-map','1:a:0','-t','60','-vf','scale=in_range=full:out_range=tv,format=yuv420p,setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709','-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-af','aformat=channel_layouts=stereo,loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:a','aac','-b:a','192k','-movflags','+faststart',target],{stdio:['pipe','ignore','pipe']});
   let log='';encoder.stderr.on('data',d=>{log=(log+d).slice(-10000)});
   encoder.stdin.on('error',()=>{});
   const closed=once(encoder,'close');

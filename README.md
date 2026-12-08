@@ -2,6 +2,8 @@
 
 A complete 60-second Telugu horror micro-drama, animated with HTML, CSS, JavaScript and Canvas 2D. No paid generation API or runtime dependency is required.
 
+[Watch the live film](https://srinu-ui-cpu.github.io/rakta-shaapam-telugu-micro-drama/) · [Download MP4 and standalone source](https://github.com/Srinu-ui-cpu/rakta-shaapam-telugu-micro-drama/releases/tag/v1.0.0)
+
 ## Watch
 
 Open `index.html` with `soundtrack.mp3` beside it. For reliable browser export, serve this folder with `python -m http.server 8000`, then open `http://localhost:8000`. The standalone HTML embeds the soundtrack and can be opened directly offline.
