@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="te"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c1215"><title>రక్త శాపం · The Blood Curse</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath fill=%27%23df493c%27 d=%27M16 2C12 10 6 17 6 22a10 10 0 0 0 20 0c0-5-6-12-10-20%27/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--ink:#0b1013;--muted:#9ca9ad;--red:#df493c}*{box-sizing:border-box}body{margin:0;background:var(--ink);color:#eee8da;font-family:Georgia,'Nirmala UI',serif}main{max-width:1320px;margin:auto;padding:34px 26px 22px}header{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px}h1{font-size:32px;letter-spacing:.04em;margin:0 0 4px}header p{margin:0;color:var(--muted);font:12px system-ui;letter-spacing:.15em;text-transform:uppercase}.edition{text-align:right;font:11px/1.8 system-ui;letter-spacing:.16em;color:var(--muted)}.film{position:relative;background:#05080b;box-shadow:0 25px 100px #0008;aspect-ratio:16/9}canvas{display:block;width:100%;height:100%}.controls{padding-top:23px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}button,a.download{border:1px solid #465052;background:#182125;color:#ece7dc;padding:11px 17px;font:13px system-ui;cursor:pointer;border-radius:3px;text-decoration:none}button:hover,a.download:hover{background:#303d41}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #f49e77;outline-offset:4px}button:disabled{opacity:.4;cursor:wait}#play{background:#c94738;border-color:#c94738;min-width:100px}input[type=range]{accent-color:var(--red);flex:1;min-width:120px}time{font:12px ui-monospace,monospace;color:#b3bdbd}.options{margin-left:auto;display:flex;gap:17px;align-items:center;font:12px system-ui;color:#bcc7c8}.options label{display:flex;align-items:center;gap:5px}.below{border-top:1px solid #253034;margin-top:24px;padding-top:17px;display:flex;justify-content:space-between;gap:22px;font:12px/1.8 system-ui;color:var(--muted)}#status{color:#d1b9a5;max-width:650px}footer{font:11px/1.7 system-ui;color:#829397;margin-top:16px}#save{display:none}@media(max-width:650px){main{padding:22px 12px}header{margin-bottom:17px}h1{font-size:25px}.edition{display:none}.controls{gap:8px;padding-top:15px}button{padding:10px 12px}.options{margin:8px 0 0;width:100%;justify-content:space-between}.below{flex-direction:column;gap:4px}header p{font-size:10px}}
+</style></head><body><main>
+<header><div><h1>రక్త శాపం</h1><p>The Blood Curse · A Telugu micro-drama</p></div><div class="edition">ONE DROP. AN ANCIENT EVIL.<br>01 / THE AWAKENING &nbsp; • &nbsp; 60 SECONDS</div></header>
+<div class="film"><canvas id="screen" width="1920" height="1080" role="img" aria-label="Animated Telugu horror drama: a villager awakens a sealed spirit in an abandoned goldmine"></canvas></div>
+<div class="controls"><button id="play" aria-label="Play drama">▶ Play</button><button id="restart" aria-label="Restart drama">↺ Restart</button><input id="scrub" type="range" min="0" max="60" step="0.05" value="0" aria-label="Seek in seconds"><time id="clock">00:00 / 01:00</time><div class="options"><label><input id="captions" type="checkbox" checked> తెలుగు subtitles</label><label><input id="sound" type="checkbox" checked> Sound</label><button id="export">Export video</button></div></div>
+<div class="below"><span id="status" role="status" aria-live="polite">Ready · Press Play for the complete film with fixed Telugu voices.</span><span>1920 × 1080 &nbsp; / &nbsp; 30 FPS &nbsp; / &nbsp; CODE ANIMATION</span></div>
+<footer>Illustrated cinematic animation. Contains lightning, a brief injury and supernatural horror. Telugu voices are recorded into the soundtrack; no browser voice changes. Export runs in real time; keep this tab visible. <a id="save" class="download">Save exported video</a></footer>
+</main><audio id="audio" preload="auto" src="soundtrack.mp3"></audio>
+<script id="story">
+var STORY=(()=>{
+ const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+ const ramp=(t,a,b)=>clamp((t-a)/(b-a));
+ const smooth=(t,a,b)=>{let v=ramp(t,a,b);return v*v*(3-2*v)};
+ const lines=[
+ {start:.8,end:6.8,role:'narrator',text:'ఆ ఊరి చివరన... ఎన్నో ఏళ్లుగా మూసివేసిన ఒక బంగారు గని ఉంది.'},
+ {start:8,end:13.5,role:'narrator',text:'కానీ ఆ రాత్రి... ఒక పిడుగు దాని చరిత్రనే మార్చేసింది.'},
+ {start:15.2,end:20.5,role:'shiva',text:'ఏంటది? గనిలోంచి వెలుతురు వస్తోందే!'},
+ {start:24,end:28.5,role:'shiva',text:'ఈ రాయి వెనక బంగారం ఉందేమో!'},
+ {start:31.3,end:34,role:'shiva',text:'అబ్బా! కాలు తెగింది!'},
+ {start:36,end:41.8,role:'narrator',text:'అతని రక్తం... రాతి పగుళ్లలోంచి, నిషేధించిన చక్రాన్ని చేరింది.'},
+ {start:44,end:48.8,role:'narrator',text:'శతాబ్దాలుగా బంధించిన శక్తి... మేల్కొంది.'},
+ {start:53,end:57.4,role:'entity',text:'నీ రక్తంతో నన్ను లేపావు. ఇక నీ దేహం నాది!'}];
+ const beats=[{name:'The forgotten mine',start:0,end:7},{name:'Lightning / fracture',start:7,end:14},{name:'Shiva approaches',start:14,end:23},{name:'The strike',start:23,end:30},{name:'The shard',start:30,end:35},{name:'Blood / seal',start:35,end:42},{name:'Release',start:42,end:50},{name:'Possession',start:50,end:58},{name:'The blood curse',start:58,end:60}];
+ function state(t){t=clamp(Number(t)||0,0,60);return {t,fracture:smooth(t,7.3,10.8),walk:smooth(t,17,24),strike:ramp(t,26.8,29.1),injury:smooth(t,30.2,31),blood:ramp(t,31.2,40.8),seal:smooth(t,40.8,42.5),smoke:smooth(t,42,48),possession:smooth(t,50.4,54),caption:lines.find(l=>t>=l.start&&t<l.end)||null,beat:beats.find(b=>t>=b.start&&t<b.end)||beats[beats.length-1]}}
+ return {duration:60,fps:30,lines,beats,state,clamp,ramp,smooth};
+})();
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),canvas=$('screen'),ctx=canvas.getContext('2d',{alpha:false}),audio=$('audio');
+const {clamp,ramp,smooth}=STORY,W=1920,H=1080,TAU=Math.PI*2;
+let current=0,playing=false,raf=0,recording=false,recorder=null,audioContext=null,destination=null,exportUrl=null,exportStream=null;
+const hash=n=>{let v=Math.sin(n*127.1+311.7)*43758.5453123;return v-Math.floor(v)};
+const mix=(a,b,p)=>a+(b-a)*p;
+function path(points,fill,stroke,width=1){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));if(fill){ctx.closePath();ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke()}}
+function ellipse(x,y,rx,ry,fill){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,TAU);ctx.fillStyle=fill;ctx.fill()}
+function line(points,color,width){path(points,null,color,width)}
+const glowCache=new Map();
+function glow(x,y,r,color){if(r<=0)return;let alpha=1,key=color;const rgba=color.match(/^rgba\((\d+),(\d+),(\d+),([\d.]+)\)$/);if(rgba){alpha=Number(rgba[4]);key=`rgb(${rgba[1]},${rgba[2]},${rgba[3]})`}if(!glowCache.has(key)){const tile=document.createElement('canvas');tile.width=tile.height=192;const c=tile.getContext('2d'),g=c.createRadialGradient(96,96,0,96,96,96);g.addColorStop(0,key);g.addColorStop(1,'transparent');c.fillStyle=g;c.fillRect(0,0,192,192);glowCache.set(key,tile)}ctx.save();ctx.globalAlpha*=alpha;ctx.drawImage(glowCache.get(key),x-r,y-r,2*r,2*r);ctx.restore()}
+function text(txt,x,y,size,color='#ece5d6',align='center',font='Georgia, "Nirmala UI", serif'){ctx.font=`${size}px ${font}`;ctx.textAlign=align;ctx.fillStyle=color;ctx.fillText(txt,x,y)}
+// Cached world texture is fixed in space, so seeking cannot change the rocks.
+const terrain=document.createElement('canvas');terrain.width=W;terrain.height=H;const tc=terrain.getContext('2d');
+function background(){
+ // This buffer is generated once; the film only reads it.
+ const g=tc.createLinearGradient(0,0,0,H);g.addColorStop(0,'#192b34');g.addColorStop(.6,'#304048');g.addColorStop(1,'#0e191c');tc.fillStyle=g;tc.fillRect(0,0,W,H);
+ for(let layer=0;layer<3;layer++){tc.beginPath();tc.moveTo(0,900);for(let x=0;x<=W;x+=50)tc.lineTo(x,520-layer*55-110*Math.sin(x*.003+layer*2)-hash(x+layer*9)*95);tc.lineTo(W,H);tc.lineTo(0,H);tc.fillStyle=['#29383e','#25343a','#1e2c31'][layer];tc.fill()}
+ tc.beginPath();tc.moveTo(650,960);tc.lineTo(810,440);tc.lineTo(1040,210);tc.lineTo(1330,300);tc.lineTo(1600,550);tc.lineTo(1920,990);tc.closePath();tc.fillStyle='#344046';tc.fill();
+ for(let i=0;i<370;i++){let x=730+hash(i)*1100,y=330+hash(i+500)*680;tc.strokeStyle=`rgba(${hash(i+8)>.5?'117,130,130':'2,9,12'},${.05+hash(i+4)*.2})`;tc.lineWidth=1+hash(i+1)*8;tc.beginPath();tc.moveTo(x,y);tc.lineTo(x+hash(i+8)*70-35,y+30+hash(i+3)*75);tc.stroke()}
+ tc.fillStyle='#071014';tc.beginPath();tc.ellipse(1270,690,285,320,0,Math.PI,TAU);tc.lineTo(1555,1000);tc.lineTo(985,1000);tc.fill();
+ tc.strokeStyle='#1b2529';tc.lineWidth=26;tc.beginPath();tc.moveTo(982,953);tc.lineTo(1012,573);tc.lineTo(1260,378);tc.lineTo(1507,560);tc.lineTo(1558,964);tc.stroke();
+ tc.fillStyle='#182326';tc.fillRect(1010,490,495,22);
+ // The village remains at the foot of the same mountain across the approach.
+ for(let i=0;i<8;i++){let x=40+i*100,y=760+hash(i+80)*60;tc.fillStyle='#253539';tc.fillRect(x,y,81,83);tc.beginPath();tc.moveTo(x-12,y);tc.lineTo(x+35,y-36);tc.lineTo(x+91,y);tc.fillStyle='#111e24';tc.fill();tc.fillStyle='#ad846044';tc.fillRect(x+24,y+20,13,22)}
+ tc.fillStyle='#132126';tc.beginPath();tc.moveTo(0,880);tc.quadraticCurveTo(830,800,1920,1040);tc.lineTo(W,H);tc.lineTo(0,H);tc.fill();
+ // Rail tracks point toward the sealed mine.
+ for(let j of [-1,1]){tc.beginPath();tc.moveTo(880+j*170,1080);tc.lineTo(1250+j*47,817);tc.strokeStyle='#60707755';tc.lineWidth=7;tc.stroke()}
+ for(let i=0;i<9;i++){let p=i/9;tc.beginPath();tc.moveTo(710+p*485,1080-p*260);tc.lineTo(1050+p*245,1080-p*260);tc.strokeStyle='#242c2e';tc.lineWidth=10;tc.stroke()}
+}background();
+function boulder(s){
+ const g=ctx.createLinearGradient(1110,500,1430,930);g.addColorStop(0,'#536064');g.addColorStop(.4,'#323d41');g.addColorStop(1,'#172024');
+ path([[1055,890],[1082,655],[1170,533],[1360,547],[1458,686],[1486,913],[1370,974],[1130,951]],g,'#62707455',3);
+ path([[1082,655],[1220,655],[1170,533]],'#67707233');path([[1360,547],[1320,707],[1458,686]],'#0c161866');path([[1082,655],[1140,834],[1055,890]],'#7c838233');
+ for(let i=0;i<50;i++){let x=1110+hash(i+900)*310,y=620+hash(i+950)*275;line([[x,y],[x+hash(i+66)*35,y+25]],'#84939312',1)}
+ if(s.fracture>0){glow(1275,760,320,`rgba(230,35,22,${s.fracture*.33})`);const cracks=[[[1280,566],[1264,641],[1303,693],[1257,749],[1285,813],[1239,891],[1268,959]],[[1303,693],[1370,725],[1417,788]],[[1257,749],[1195,777],[1142,843]],[[1285,813],[1348,841],[1380,916]]];ctx.save();for(const points of cracks){let count=Math.max(2,Math.ceil(points.length*s.fracture));line(points.slice(0,count),'#db211c',8*s.fracture);line(points.slice(0,count),'#ffa280',2*s.fracture)}ctx.restore()}
+}
+function tree(x,y,scale,t){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);let sway=Math.sin(t*2+x)*9;line([[0,0],[7,-90],[sway,-230]],'#0c191d',16);for(let k=0;k<7;k++){let a=k*.64-3.6;line([[sway,-220],[sway+Math.cos(a)*110,-220+Math.sin(a)*65]],'#102126',10)}ctx.restore()}
+function rain(t,inside=false){ctx.save();ctx.globalAlpha=inside?.24:.68;ctx.strokeStyle='#a8c5d166';ctx.lineWidth=1.5;ctx.beginPath();for(let i=0;i<420;i++){let x=(hash(i+10)*2300-t*170)%2300;if(x<0)x+=2300;let y=(hash(i+200)*1300+t*(650+hash(i)*380))%1300;ctx.moveTo(x-160,y-110);ctx.lineTo(x-178,y-64)}ctx.stroke();ctx.globalAlpha=.28;for(let i=0;i<33;i++){let phase=(t*2+hash(i+900))%1;ctx.strokeStyle=`rgba(172,199,200,${(1-phase)*.4})`;ctx.beginPath();ctx.ellipse(hash(i+90)*1920,865+hash(i+30)*160,phase*25,phase*4,0,0,TAU);ctx.stroke()}ctx.restore()}
+function bolt(t){let d=t-7.2;if(d<0||d>.65)return;let alpha=Math.exp(-d*9)*(.7+.3*Math.cos(d*45));ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle='#cfe8ef';ctx.fillRect(0,0,W,H);ctx.shadowColor='#d0f2ff';ctx.shadowBlur=35;line([[1000,60],[1090,178],[1030,246],[1180,362],[1265,556]],'#e1f8ff',10);line([[1030,246],[975,280],[1015,355]],'#e1f8ff',4);ctx.restore()}
+function person(s,x=930,y=960,scale=1,close=false){
+ const t=s.t,walking=t>=17&&t<24,phase=(t-17)*6.5,walk=walking?Math.sin(phase):0;
+ const pain=s.injury*(1-s.possession),bend=pain*.19,poss=s.possession;
+ ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.rotate(bend+poss*.025*Math.sin(t*11));
+ ellipse(0,4,71,13,'#0008');
+ // Articulated hips / knees / boots use the same proportions in every shot.
+ const hipY=-163,ankleL=walk*36,ankleR=-walk*36;
+ line([[-20,hipY],[-25+walk*15,-84],[ankleL-24,-8]],'#3a302a',38);
+ line([[20,hipY],[24-walk*12,-83],[ankleR+24,-8]],'#584737',38);
+ line([[-22,hipY],[-27+walk*15,-84]],'#82715a55',5);
+ ellipse(ankleL-16,-4,29,13,'#141617');ellipse(ankleR+33,-4,29,13,'#171819');
+ if(s.injury>0){line([[31,-78],[37,-49]],'#b32e26',9);path([[34,-71],[57,-81],[39,-57]],'#adb7ac','#d0cdc0',1)}
+ // Olive cotton shirt, collar and rolled sleeves.
+ const shirt=ctx.createLinearGradient(-60,0,55,0);shirt.addColorStop(0,'#28342c');shirt.addColorStop(.55,'#566049');shirt.addColorStop(1,'#1b2824');
+ path([[-32,-304],[33,-304],[49,-260],[35,-161],[-37,-161],[-47,-260]],shirt,'#89917b44',2);
+ line([[3,-287],[3,-170]],'#1d2a25',3);for(let k=0;k<5;k++)ellipse(8,-270+k*21,2,2,'#a6a28a');
+ path([[-28,-300],[-8,-283],[0,-300]],'#788069');path([[28,-300],[11,-282],[0,-300]],'#69735c');
+ let arm=[[-37,-286],[-54-walk*18,-225],[-47-walk*30,-180]];
+ line(arm,'#414f3d',29);line([arm[1],arm[2]],'#9e7558',19);
+ let hand;
+ if(t>=26.8&&t<30){let u=ramp(t,26.8,29.1),ang=u<.7?mix(-.5,-2.35,smooth(u,0,.7)):mix(-2.35,.15,smooth(u,.7,1));let shoulder=[34,-282],elbow=[shoulder[0]+Math.cos(ang)*65,shoulder[1]+Math.sin(ang)*65];hand=[elbow[0]+Math.cos(ang+.2)*66,elbow[1]+Math.sin(ang+.2)*66];line([shoulder,elbow],'#44513f',29);line([elbow,hand],'#a67a59',19);line([[hand[0]-40,hand[1]-18],[hand[0]+55,hand[1]+12]],'#725e42',9);path([[hand[0]+41,hand[1]-10],[hand[0]+72,hand[1]-4],[hand[0]+65,hand[1]+31],[hand[0]+39,hand[1]+23]],'#839194','#b8bdb8',2)
+ }else{let elbow=[57+walk*15,-226],h=[75+walk*18,-198-poss*50];line([[35,-283],elbow],'#46523e',29);line([elbow,h],'#ad7e5c',19);hand=h;
+ if(t<26.8){ctx.save();ctx.globalCompositeOperation='screen';const g=ctx.createLinearGradient(hand[0],hand[1],350,hand[1]-55);g.addColorStop(0,'#ffe6b822');g.addColorStop(1,'#ffe6b800');path([[hand[0],hand[1]-3],[380,-280],[380,-115]],g);ctx.restore();line([[hand[0]-9,hand[1]],[hand[0]+26,hand[1]-5]],'#182023',15);ellipse(hand[0]+28,hand[1]-5,5,9,'#eed6a0')}}
+ ellipse(-1,-317,16,25,'#987154');
+ const skin=ctx.createLinearGradient(-35,-350,35,-350);skin.addColorStop(0,'#70503c');skin.addColorStop(.6,'#b78a67');skin.addColorStop(1,'#694937');
+ ellipse(0,-356,36,49,skin);ellipse(-34,-351,7,13,'#956e50');ellipse(34,-351,6,13,'#7f5940');
+ path([[-35,-362],[-36,-389],[-18,-411],[15,-408],[34,-389],[37,-363],[25,-376],[16,-387],[-14,-384],[-26,-370]],'#10191a');
+ path([[-29,-341],[-18,-318],[4,-310],[27,-332],[28,-350],[15,-331],[-4,-328],[-19,-335]],'#19201e');
+ line([[-20,-360],[-8,-361]],'#1b231f',4);line([[10,-361],[23,-360]],'#1b231f',4);
+ line([[4,-355],[9,-344],[2,-342]],'#624637',3);line([[-5,-329],[14,-330]],'#332722',3);
+ if(poss>0){ctx.save();ellipse(-14,-357,6,3,`rgba(255,70,43,${poss})`);ellipse(17,-357,6,3,`rgba(255,70,43,${poss})`);ctx.restore();glow(0,-355,100,`rgba(180,20,12,${poss*.18})`)}
+ ctx.restore();
+}
+function floorCrack(s,close=false){let points=[[1040,957],[1090,935],[1140,1000],[1305,960],[1390,995],[1510,965]];line(points,'#02080a',9);line(points,'#64747833',1);if(s.blood>0){let n=points.length-1,p=s.blood*n,full=Math.floor(p),partial=p-full,draw=points.slice(0,full+1);if(full<n)draw.push([mix(points[full][0],points[full+1][0],partial),mix(points[full][1],points[full+1][1],partial)]);line(draw,'#a62220',7);line(draw,'#e3513a77',2)}}
+function seal(s,x=1510,y=966){ctx.save();ctx.translate(x,y);ctx.scale(1,.38);let active=s.seal;ctx.strokeStyle=active?'#d73b26':'#5a5b50';ctx.globalAlpha=.5+active*.5;ctx.lineWidth=4;for(let r of [58,82,110]){ctx.beginPath();ctx.arc(0,0,r,0,TAU);ctx.stroke()}let star=[];for(let i=0;i<=5;i++){let a=-Math.PI/2+i*TAU*2/5;star.push([Math.cos(a)*79,Math.sin(a)*79])}line(star,active?'#f35c32':'#565d55',4);for(let i=0;i<12;i++){let a=i*TAU/12;ctx.save();ctx.rotate(a);line([[88,0],[101,0],[95,-10],[99,-15]],active?'#f1643b':'#77776a',3);ctx.restore()}ctx.restore();if(active)glow(x,y,210,`rgba(240,39,21,${active*.24})`)}
+function smoke(s){if(!s.smoke)return;let t=s.t,absorb=smooth(t,50,53.5);for(let i=0;i<95;i++){let p=(hash(i+600)+(t-42)*(.09+hash(i+50)*.06))%1;let baseX=1510+Math.sin(i*8.7+p*5)*70,baseY=950-p*690*s.smoke;let x=mix(baseX,990+Math.sin(t*7+i)*12,absorb),y=mix(baseY,636+Math.cos(t*5+i)*15,absorb);let r=(30+hash(i)*70)*(1-absorb*.92)*Math.sin(p*Math.PI);ctx.save();ctx.globalAlpha=(1-absorb)*.68*s.smoke;glow(x,y,r*1.8,i%3?'#03090c':'#263033');glow(x-8,y-5,r,'#060b0e');ctx.restore()}if(absorb>0&&absorb<1){for(let i=0;i<16;i++){let p=i/16,x=mix(1510,990,p),y=mix(700,636,p)+Math.sin(p*9+t*8)*35;glow(x,y,30*(1-absorb),'#0b1115')}}}
+function landscape(s){let t=s.t;ctx.drawImage(terrain,0,0);for(let i=0;i<7;i++){let x=(i*370+t*10)%2500-300;glow(x,250+Math.sin(i*4)*80,270,'#70878b12')}tree(180,880,1.35,t);tree(675,850,.7,t);boulder(s);floorCrack(s);seal(s);let x=mix(570,990,s.walk);person(s,x,971,.94);smoke(s);rain(t);bolt(t)}
+function injuryShot(s){ctx.fillStyle='#142024';ctx.fillRect(0,0,W,H);for(let i=0;i<120;i++){let x=hash(i)*W,y=hash(i+34)*H;line([[x,y],[x+70,y-30]],'#70808418',2)}ctx.save();ctx.translate(-1500,-1490);ctx.scale(2.5,2.5);floorCrack(s);seal(s);person(s,1000,920,1.4);ctx.restore();if(s.t<31.2){let p=smooth(s.t,30,30.65);let x=mix(1530,1153,p),y=mix(280,562,p);ctx.save();ctx.translate(x,y);ctx.rotate(p*5);path([[-18,-27],[28,0],[-8,17]],'#b6bbb2','#e0dcd0',2);ctx.restore()}for(let i=0;i<4;i++){let p=clamp((s.t-31.6-i*.63)/.72);if(p>0&&p<1)ellipse(1156+Math.sin(i)*6,600+p*p*220,6,12,'#be3729')}glow(1590,800,530,'#8d292222')}
+function sealShot(s){ctx.fillStyle='#182326';ctx.fillRect(0,0,W,H);for(let i=0;i<140;i++){let x=hash(i+80)*W,y=hash(i+130)*H;line([[x,y],[x+100,y+30]],'#84928b18',2)}ctx.save();ctx.translate(-1680,-1120);ctx.scale(2,2);floorCrack(s);seal(s);ctx.restore();if(s.t<40.8){let p=((s.t-35)*.75)%1;ellipse(1320,320+p*p*420,9,18,'#c23b2b')}else ellipse(1340,812,13,5,'#a32720');if(s.seal>0)glow(1340,800,650,`rgba(186,33,21,${s.seal*.22})`)}
+function render(t){const s=STORY.state(t);ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#071014';ctx.fillRect(0,0,W,H);ctx.save();
+ if(t>=30&&t<35)injuryShot(s);else if(t>=35&&t<42)sealShot(s);else{let z=1,tx=0,ty=0;if(t<7){z=1+t*.012;tx=-t*9;ty=-t*5}else if(t<14){z=1.45;tx=-600;ty=-260}else if(t<23){z=1.08;tx=-20;ty=-55}else if(t<30){z=1.5;tx=-635;ty=-410}else if(t>=42&&t<50){z=1.16;tx=-210;ty=-130}else if(t>=50){z=mix(2.3,3.4,smooth(t,50,57));tx=960-990*z;ty=490-636*z}ctx.translate(tx,ty);ctx.scale(z,z);landscape(s)}
+ ctx.restore();const vg=ctx.createRadialGradient(960,510,220,960,540,1090);vg.addColorStop(0,'#07101400');vg.addColorStop(1,'#02070bca');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+ // Cinema matte and captions live in the encoded canvas, not in a DOM overlay.
+ ctx.fillStyle='#060b0f';ctx.fillRect(0,0,W,105);ctx.fillRect(0,975,W,105);
+ if(t<4.2){let a=1-smooth(t,3.3,4.2);ctx.save();ctx.globalAlpha=a;text('రక్త శాపం',420,360,94);text('T H E   B L O O D   C U R S E',420,413,23,'#c9b9a3');text('ఒక్క రక్తపు చుక్క... చాలు.',420,476,32,'#cfae97');ctx.restore()}
+ if($('captions').checked&&s.caption){let words=s.caption.text.split(' '),rows=[''];ctx.font='36px "Nirmala UI", sans-serif';for(let word of words){let idx=rows.length-1;if(ctx.measureText(rows[idx]+word).width>1550)rows.push('');rows[rows.length-1]+=word+' '}ctx.save();ctx.shadowColor='#000';ctx.shadowBlur=6;rows.forEach((row,i)=>text(row.trim(),960,rows.length>1?1005+i*45:1034,36,'#f4eddf','center','"Nirmala UI", sans-serif'));ctx.restore()}
+ if(t>=58){ctx.fillStyle=`rgba(6,10,13,${smooth(t,58,58.5)*.96})`;ctx.fillRect(0,105,W,870);text('రక్త శాపం',960,510,120,'#db5141');text('ముగింపు కాదు... ఆరంభం.',960,603,39,'#d7c8b5');text('THE CURSE HAS ONLY BEGUN',960,674,23,'#a89e8f')}
+}
+function update(){ $('scrub').value=current;$('clock').textContent=`${current>=60?'01:00':'00:'+Math.floor(current).toString().padStart(2,'0')} / 01:00`;$('play').textContent=playing?'Ⅱ Pause':'▶ Play';$('play').setAttribute('aria-label',playing?'Pause drama':'Play drama')}
+function seek(t){current=clamp(Number(t)||0,0,60);render(current);update();return STORY.state(current)}
+function stopPlayback(){playing=false;audio.pause();cancelAnimationFrame(raf);update();$('status').textContent=current>=59.98?'Finished · Restart or export the complete film.':'Paused · Press Play to resume.'}
+function tick(){if(!playing)return;seek(audio.currentTime);if(audio.ended||current>=59.98){seek(60);stopPlayback();if(recording)finishExport();return}raf=requestAnimationFrame(tick)}
+async function play(){if(playing){stopPlayback();return}if(current>=59.98)seek(0);audio.currentTime=current;audio.muted=!$('sound').checked;try{await audio.play();playing=true;update();raf=requestAnimationFrame(tick);$('status').textContent='Playing · Telugu voices, storm and score follow one clock.'}catch(err){$('status').textContent='Audio could not start. Open from a local web server or the published site, then press Play. '+err.message}}
+function setupAudioGraph(){if(audioContext)return;audioContext=new (window.AudioContext||window.webkitAudioContext)();const source=audioContext.createMediaElementSource(audio);destination=audioContext.createMediaStreamDestination();source.connect(destination);source.connect(audioContext.destination)}
+function exportCleanup(){if(exportStream)exportStream.getVideoTracks().forEach(t=>t.stop());exportStream=null;recording=false;for(let id of ['play','restart','scrub','sound','captions','export'])$(id).disabled=false;$('export').textContent='Export video'}
+function finishExport(){if(recorder&&recorder.state!=='inactive')recorder.stop()}
+async function exportVideo(){
+ if(!canvas.captureStream||!window.MediaRecorder){$('status').textContent='This browser cannot export canvas video. Use current Chrome or Edge, or the supplied MP4.';return}
+ if(recording){stopPlayback();finishExport();return}
+ stopPlayback();let chunks=[];try{setupAudioGraph();await audioContext.resume();if(exportUrl){URL.revokeObjectURL(exportUrl);exportUrl=null;$('save').style.display='none'}
+ const type=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/mp4'].find(t=>MediaRecorder.isTypeSupported(t));if(!type)throw new Error('No supported video codec');
+ exportStream=canvas.captureStream(30);const stream=new MediaStream([...exportStream.getVideoTracks(),...destination.stream.getAudioTracks()]);recorder=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:7000000});
+ recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ recorder.onerror=()=>{stopPlayback();exportCleanup();$('status').textContent='Recording failed. You can retry or use the supplied MP4.'};
+ recorder.onstop=()=>{exportCleanup();const blob=new Blob(chunks,{type});exportUrl=URL.createObjectURL(blob);const a=$('save');a.href=exportUrl;a.download='rakta-shaapam.'+(type.includes('mp4')?'mp4':'webm');a.style.display='inline-block';a.click();$('status').textContent='Export ready · The video includes the fixed Telugu soundtrack and selected subtitles.'};
+ seek(0);audio.currentTime=0;audio.muted=false;await audio.play();recorder.start(1000);recording=true;playing=true;for(let id of ['play','restart','scrub','sound','captions'])$(id).disabled=true;$('export').textContent='Stop export';$('status').textContent='Recording 60 seconds · Keep this tab visible. Stop export saves a partial clip.';update();raf=requestAnimationFrame(tick)
+ }catch(err){stopPlayback();if(recorder&&recorder.state!=='inactive')recorder.stop();exportCleanup();$('status').textContent='Export unavailable: '+err.message}}
+$('play').onclick=play;$('restart').onclick=()=>{stopPlayback();audio.currentTime=0;seek(0)};
+$('scrub').oninput=e=>{const target=Number(e.target.value),resume=playing;stopPlayback();seek(target);audio.currentTime=current;if(resume)play()};
+$('sound').onchange=()=>audio.muted=!$('sound').checked;$('captions').onchange=()=>render(current);$('export').onclick=exportVideo;
+audio.addEventListener('error',()=>{stopPlayback();$('status').textContent='Soundtrack failed to load. Keep soundtrack.mp3 beside index.html, or use the standalone HTML.'});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){stopPlayback();if(recording)finishExport();$('status').textContent='Paused when the tab was hidden. Any active export was saved as a partial clip.'}});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();if(!recording)play()}});
+window.DUR=60;window.FPS=30;window.seek=seek;window.CUES=STORY.beats;window.TEXTS=t=>STORY.state(t).caption?.text||'';
+window.READY=document.fonts.ready.then(()=>{seek(0);return true});
+seek(0);
+</script></body></html>

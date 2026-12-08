@@ -1,0 +1,4 @@
+work/
+*.webm
+*.mp4
+__pycache__/
